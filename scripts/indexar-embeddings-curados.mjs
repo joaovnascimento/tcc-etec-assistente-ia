@@ -5,13 +5,12 @@
 // a busca semântica é desligada e só a busca por palavras (BM25) continua funcionando.
 //
 // Uso (na raiz do projeto):  node scripts/indexar-embeddings-curados.mjs
-// Chave: variável GEMINI_API_KEY ou o arquivo ../sylvinho-backend/functions/.env (nunca é impressa).
+// Chave: variável GEMINI_API_KEY ou o arquivo ../sylvinho-segredos.env, ao lado do projeto e fora do git (nunca é impressa).
 //
 // A chave gratuita limita pedidos por minuto e por dia (1.000 embeddings/dia; cada entrada conta 1).
 // Por isso o envio é em lotes de 5, com pausa, e os vetores já calculados ficam guardados em
 // .cache/embeddings-parciais.json: se a cota acabar no meio, basta rodar de novo depois.
 import {readFileSync, writeFileSync, existsSync, mkdirSync} from 'node:fs';
-import {createRequire} from 'node:module';
 import {createHash} from 'node:crypto';
 import {criarEmbeddings} from '../render-poc/motor-curado/embeddings-curados.mjs';
 import {criarFiltroContatos, elegivel, hashIndice, textoIndice} from '../render-poc/motor-curado/curadoria-local.mjs';
@@ -19,13 +18,15 @@ import {criarFiltroContatos, elegivel, hashIndice, textoIndice} from '../render-
 const lerJson = caminho => JSON.parse(readFileSync(caminho, 'utf8'));
 const esperar = ms => new Promise(r => setTimeout(r, ms));
 
-// A chave do Gemini vem da variável GEMINI_API_KEY ou do .env do backend antigo; nunca é impressa.
+// A chave do Gemini vem da variável GEMINI_API_KEY ou de ../sylvinho-segredos.env (fora do repositório); nunca é impressa.
 function lerChave() {
   if (process.env.GEMINI_API_KEY) return process.env.GEMINI_API_KEY;
-  const env = '../sylvinho-backend/functions/.env';
-  if (!existsSync(env)) throw Error('Defina GEMINI_API_KEY ou crie ' + env);
-  const {parse} = createRequire(new URL('../../sylvinho-backend/functions/package.json', import.meta.url))('dotenv');
-  return parse(readFileSync(env)).GEMINI_API_KEY;
+  const env = '../sylvinho-segredos.env';
+  if (!existsSync(env)) throw Error('Defina GEMINI_API_KEY ou crie ' + env + ' com GEMINI_API_KEY=...');
+  const linha = readFileSync(env, 'utf8').split(/\r?\n/).find(l => l.trim().startsWith('GEMINI_API_KEY='));
+  const chave = linha?.slice(linha.indexOf('=') + 1).trim().replace(/^["']|["']$/g, '');
+  if (!chave) throw Error('GEMINI_API_KEY não encontrada em ' + env);
+  return chave;
 }
 
 // Lê a base e recusa indexar se alguma entrada estiver inválida, vencida ou com dado bloqueado.

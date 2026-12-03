@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Sylvinho — 6 opções de IA para a ETEC</title>
+<style>
+@font-face { font-family: P; src: url(file:///C:/Programa%C3%A7%C3%A3o/tcc-etec-assistente-ia/public/Arquivos-Universais/fonts/poppins-400.woff2); font-weight: 400; }
+@font-face { font-family: P; src: url(file:///C:/Programa%C3%A7%C3%A3o/tcc-etec-assistente-ia/public/Arquivos-Universais/fonts/poppins-500.woff2); font-weight: 500; }
+@font-face { font-family: P; src: url(file:///C:/Programa%C3%A7%C3%A3o/tcc-etec-assistente-ia/public/Arquivos-Universais/fonts/poppins-600.woff2); font-weight: 600; }
+@font-face { font-family: P; src: url(file:///C:/Programa%C3%A7%C3%A3o/tcc-etec-assistente-ia/public/Arquivos-Universais/fonts/poppins-700.woff2); font-weight: 700; }
+@page { size: A4 landscape; margin: 11mm 12mm 13mm; }
+* { box-sizing: border-box; }
+body { font-family: P, Arial, sans-serif; color: #1a1a1a; font-size: 11.5pt; line-height: 1.4; margin: 0; }
+.pag { break-after: page; } .pag:last-child { break-after: auto; }
+.topo { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #c00000; padding-bottom: 6px; margin-bottom: 10px; }
+.topo h1 { font-size: 21pt; margin: 0; line-height: 1.1; }
+.topo .k { font-size: 10pt; color: #c00000; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+.topo .pg { font-size: 10pt; color: #555; text-align: right; }
+h2 { font-size: 14pt; margin: 8px 0 6px; }
+p { margin: 4px 0; }
+.lead { font-size: 12.5pt; }
+.g6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.card { border: 2px solid var(--c); border-radius: 12px; padding: 9px 9px 8px; position: relative; break-inside: avoid; }
+.card .num, .num.p { display: inline-flex; width: 26px; height: 26px; border-radius: 50%; background: var(--c); color: #fff; font-weight: 700; align-items: center; justify-content: center; font-size: 12pt; }
+.card .cn { font-weight: 700; font-size: 12pt; color: var(--c); margin-top: 4px; line-height: 1.15; min-height: 2.3em; }
+.card .cf { height: 4.1em; font-size: 10pt; color: #333; min-height: 3.9em; margin: 3px 0 4px; line-height: 1.3; }
+.card .preco { font-size: 19pt; font-weight: 700; line-height: 1.1; }
+.card .preco small { font-size: 10pt; font-weight: 500; color: #555; }
+.card .uma { font-size: 8.8pt; color: #333; margin-top: 3px; height: 2.6em; line-height: 1.25; }
+.selo { color: #fff; background: #C55A11; border-radius: 6px; padding: 2px 7px; font-weight: 600; font-size: 9.5pt; }
+.mini { border-top: 1px solid #ddd; margin-top: 5px; padding-top: 5px; font-size: 9.2pt; }
+.mini div { display: flex; justify-content: space-between; align-items: center; line-height: 1.85; }
+.bolas { color: var(--c, #1F4E79); letter-spacing: 1px; font-size: 10pt; }
+.bolas .off { color: #d9d9d9; }
+.nota { font-size: 8pt; color: #555; }
+.legenda { font-size: 9.5pt; color: #444; margin-top: 6px; }
+.reco { border: 2px solid #C55A11; background: #fff5ec; border-radius: 12px; padding: 9px 14px; margin-top: 10px; font-size: 11.5pt; }
+.reco b.t { color: #C55A11; }
+.duas { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.tres { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+.box { border: 1.5px solid #d0d0d0; border-radius: 12px; padding: 10px 12px; break-inside: avoid; background: #fafafa; }
+.box h3 { margin: 0 0 4px; font-size: 12.5pt; color: #1F4E79; }
+.box .ex { font-size: 10.3pt; color: #444; border-left: 4px solid #9DC3E6; padding-left: 8px; margin-top: 5px; }
+.fluxo { display: flex; align-items: stretch; gap: 0; margin: 6px 0 4px; }
+.passo { flex: 1; border-radius: 12px; padding: 9px 10px; color: #fff; font-size: 10.3pt; line-height: 1.3; }
+.passo b { display: block; font-size: 12pt; margin-bottom: 2px; }
+.seta { width: 26px; display: flex; align-items: center; justify-content: center; font-size: 20pt; color: #888; }
+table { width: 100%; border-collapse: collapse; font-size: 10pt; }
+.cmp { font-size: 10.4pt; table-layout: fixed; } .cmp td { padding: 4px 5px; }
+th, td { border: 1px solid #cfcfcf; padding: 4px 6px; text-align: left; vertical-align: middle; }
+th { background: #333; color: #fff; font-weight: 600; }
+td.r { text-align: right; white-space: nowrap; }
+.cmp th { text-align: center; } .cmp td { text-align: center; } .cmp td:first-child { text-align: left; font-weight: 600; background: #f3f3f3; }
+.ok { background: #e2f0d9; } .meio { background: #fff2cc; } .ruim { background: #fbe0e0; }
+.ferr { border: 2px solid var(--c); border-radius: 12px; padding: 7px 9px; break-inside: avoid; }
+.ferr .fh { display: flex; align-items: center; gap: 7px; font-weight: 700; color: var(--c); font-size: 12pt; margin-bottom: 4px; }
+.ferr .fr { margin-left: auto; color: #1a1a1a; white-space: nowrap; }
+.ferr table { font-size: 9pt; } .ferr td { padding: 2px 5px; line-height: 1.25; }
+.ferr .nt { font-size: 8.8pt; color: #444; margin: 4px 0 0; line-height: 1.3; }
+.escada td { padding: 8px 9px; font-size: 11pt; }
+.tag { display: inline-block; border-radius: 6px; padding: 1px 7px; font-size: 9pt; font-weight: 600; white-space: nowrap; }
+.tag.tem { background: #e2f0d9; color: #1e5c1e; } .tag.falta { background: #fff2cc; color: #7a5300; }
+.vale { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 8px; }
+.vale p { font-size: 10pt; line-height: 1.3; margin: 2px 0 0; }
+.vale .box { background: #fff; }
+.vale .box .v { font-size: 15pt; font-weight: 700; }
+.peq { font-size: 9pt; color: #444; line-height: 1.35; }
+ul { margin: 3px 0; padding-left: 18px; } li { margin: 2px 0; }
+.q { font-weight: 700; color: #c00000; }
+</style></head><body>
+
+<!-- PÁGINA 1 -->
+<section class="pag">
+<div class="topo"><div><div class="k">Proposta para a Direção · ETEC de Matão · Projeto Sylvinho</div>
+<h1>6 jeitos de colocar o Sylvinho para funcionar na escola</h1></div>
+<div class="pg">Todas as opções têm IA.<br>Valores por mês, só ferramentas.</div></div>
+<p class="lead">Cada cartão mostra quanto custa por mês e como a opção se sai em 5 pontos (5 bolinhas = melhor).
+Na nota de <b>custo</b>, mais bolinhas quer dizer <b>mais barato</b>.</p>
+<div class="g6" style="margin-top:8px"><div class="card" style="--c:#2E7D32"><div class="num">1</div><div class="cn">Grátis (como é hoje)</div><div class="cf">Funciona, mas tem limite por dia e "dorme".</div><div class="preco">R$ 0<small>/mês</small></div><div class=uma></div><div class="mini"><div><span>Custo</span><span class="bolas" aria-label="5 de 5">●●●●●<span class="off"></span></span> <span class="nota">5/5</span></div><div><span>Qualidade</span><span class="bolas" aria-label="3 de 5">●●●<span class="off">●●</span></span> <span class="nota">3/5</span></div><div><span>Velocidade</span><span class="bolas" aria-label="2 de 5">●●<span class="off">●●●</span></span> <span class="nota">2/5</span></div><div><span>Estabilidade</span><span class="bolas" aria-label="1 de 5">●<span class="off">●●●●</span></span> <span class="nota">1/5</span></div><div><span>Privacidade</span><span class="bolas" aria-label="2 de 5">●●<span class="off">●●●</span></span> <span class="nota">2/5</span></div></div></div><div class="card" style="--c:#00897B"><div class="num">2</div><div class="cn">Grátis + OpenRouter</div><div class="cf">Troca entre IAs grátis quando uma acaba.</div><div class="preco">R$ 0<small>/mês</small></div><div class="uma">+ R$ 62 uma vez (crédito)</div><div class="mini"><div><span>Custo</span><span class="bolas" aria-label="5 de 5">●●●●●<span class="off"></span></span> <span class="nota">5/5</span></div><div><span>Qualidade</span><span class="bolas" aria-label="2 de 5">●●<span class="off">●●●</span></span> <span class="nota">2/5</span></div><div><span>Velocidade</span><span class="bolas" aria-label="2 de 5">●●<span class="off">●●●</span></span> <span class="nota">2/5</span></div><div><span>Estabilidade</span><span class="bolas" aria-label="3 de 5">●●●<span class="off">●●</span></span> <span class="nota">3/5</span></div><div><span>Privacidade</span><span class="bolas" aria-label="1 de 5">●<span class="off">●●●●</span></span> <span class="nota">1/5</span></div></div></div><div class="card" style="--c:#6A1B9A"><div class="num">3</div><div class="cn">IA no servidor da escola</div><div class="cf">Nada sai da escola. Depende da máquina.</div><div class="preco">R$ 0<small>/mês</small></div><div class="uma">+ R$ 2.310 uma vez, só se faltar placa de vídeo</div><div class="mini"><div><span>Custo</span><span class="bolas" aria-label="4 de 5">●●●●<span class="off">●</span></span> <span class="nota">4/5</span></div><div><span>Qualidade</span><span class="bolas" aria-label="2 de 5">●●<span class="off">●●●</span></span> <span class="nota">2/5</span></div><div><span>Velocidade</span><span class="bolas" aria-label="2 de 5">●●<span class="off">●●●</span></span> <span class="nota">2/5</span></div><div><span>Estabilidade</span><span class="bolas" aria-label="3 de 5">●●●<span class="off">●●</span></span> <span class="nota">3/5</span></div><div><span>Privacidade</span><span class="bolas" aria-label="5 de 5">●●●●●<span class="off"></span></span> <span class="nota">5/5</span></div></div></div><div class="card" style="--c:#1F4E79"><div class="num">4</div><div class="cn">Nuvem paga (Render)</div><div class="cf">Gemini pago + servidor Render. Pronta para usar.</div><div class="preco">R$ 97<small>/mês</small></div><div class=uma></div><div class="mini"><div><span>Custo</span><span class="bolas" aria-label="3 de 5">●●●<span class="off">●●</span></span> <span class="nota">3/5</span></div><div><span>Qualidade</span><span class="bolas" aria-label="4 de 5">●●●●<span class="off">●</span></span> <span class="nota">4/5</span></div><div><span>Velocidade</span><span class="bolas" aria-label="4 de 5">●●●●<span class="off">●</span></span> <span class="nota">4/5</span></div><div><span>Estabilidade</span><span class="bolas" aria-label="5 de 5">●●●●●<span class="off"></span></span> <span class="nota">5/5</span></div><div><span>Privacidade</span><span class="bolas" aria-label="4 de 5">●●●●<span class="off">●</span></span> <span class="nota">4/5</span></div></div></div><div class="card" style="--c:#C55A11"><div class="num">5</div><div class="cn">Tudo no Google</div><div class="cf">Igual à 4, mais barata. Precisa mudar o servidor.</div><div class="preco">R$ 57<small>/mês</small></div><div class="uma"><span class="selo">Recomendada</span></div><div class="mini"><div><span>Custo</span><span class="bolas" aria-label="4 de 5">●●●●<span class="off">●</span></span> <span class="nota">4/5</span></div><div><span>Qualidade</span><span class="bolas" aria-label="4 de 5">●●●●<span class="off">●</span></span> <span class="nota">4/5</span></div><div><span>Velocidade</span><span class="bolas" aria-label="4 de 5">●●●●<span class="off">●</span></span> <span class="nota">4/5</span></div><div><span>Estabilidade</span><span class="bolas" aria-label="5 de 5">●●●●●<span class="off"></span></span> <span class="nota">5/5</span></div><div><span>Privacidade</span><span class="bolas" aria-label="4 de 5">●●●●<span class="off">●</span></span> <span class="nota">4/5</span></div></div></div><div class="card" style="--c:#C00000"><div class="num">6</div><div class="cn">Premium</div><div class="cf">A IA mais esperta. Cerca de R$ 280 por mês.</div><div class="preco">R$ 280<small>/mês</small></div><div class=uma></div><div class="mini"><div><span>Custo</span><span class="bolas" aria-label="2 de 5">●●<span class="off">●●●</span></span> <span class="nota">2/5</span></div><div><span>Qualidade</span><span class="bolas" aria-label="5 de 5">●●●●●<span class="off"></span></span> <span class="nota">5/5</span></div><div><span>Velocidade</span><span class="bolas" aria-label="4 de 5">●●●●<span class="off">●</span></span> <span class="nota">4/5</span></div><div><span>Estabilidade</span><span class="bolas" aria-label="5 de 5">●●●●●<span class="off"></span></span> <span class="nota">5/5</span></div><div><span>Privacidade</span><span class="bolas" aria-label="4 de 5">●●●●<span class="off">●</span></span> <span class="nota">4/5</span></div></div></div></div>
+<div class="reco"><b class="t">Nossa recomendação:</b> a <b>opção 5 (Tudo no Google), cerca de R$ 57 por mês</b>. Ela responde sem limite, não “dorme”
+e usa uma conta só. Se a escola quiser começar <b>sem mudar nada no servidor</b>, a <b>opção 4 (R$ 97 por mês)</b> já funciona hoje.
+Para a melhor qualidade possível, a <b>opção 6 (cerca de R$ 280 por mês)</b>.</div>
+<p class="legenda">Contas feitas para <b>4.000 perguntas por mês</b> (cerca de 200 por dia letivo). Dólar a R$ 5,52 + IOF de 3,5%. Preços oficiais de 28/11/2026.</p>
+</section>
+
+<!-- PÁGINA 2 -->
+<section class="pag">
+<div class="topo"><div><div class="k">Para entender</div><h1>O que é IA, API e RAG, sem complicação</h1></div></div>
+<div class="tres">
+  <div class="box"><h3>IA (o “cérebro”)</h3><p>É um programa que lê a pergunta e escreve a resposta em português, como uma pessoa.
+  Exemplos: Gemini (Google), GPT (OpenAI), Claude (Anthropic).</p>
+  <div class="ex">Pense num atendente muito rápido, que fala bem, mas que <b>não conhece a nossa escola</b> por conta própria.</div></div>
+  <div class="box"><h3>API (o “balcão”)</h3><p>É o jeito de o nosso site conversar com a IA pela internet. O site manda a pergunta e recebe a resposta.
+  Paga-se pelo uso, como uma conta de luz.</p>
+  <div class="ex">É o balcão de atendimento: o site entrega o pedido, a IA devolve pronto.</div></div>
+  <div class="box"><h3>Token (a “unidade de cobrança”)</h3><p>A IA cobra por pedacinhos de texto, chamados tokens. Uma pergunta do Sylvinho, com os documentos
+  da escola juntos, usa cerca de <b>5.400 tokens</b>.</p>
+  <div class="ex">No Gemini 3.5 Flash-Lite, isso dá <b>menos de 2 centavos por pergunta</b>.</div></div>
+</div>
+
+<h2>RAG: a IA faz uma “prova com consulta”</h2>
+<p>RAG quer dizer <b>buscar antes de responder</b>. Em vez de inventar, a IA primeiro procura nos documentos da escola e só depois escreve, citando de onde tirou.</p>
+<div class="fluxo">
+  <div class="passo" style="background:#1F4E79"><b>1. Pergunta</b>“Até quando posso trancar a matrícula?”</div><div class="seta">›</div>
+  <div class="passo" style="background:#2E75B6"><b>2. Busca</b>O sistema procura o trecho certo no Regimento, no Calendário e nos avisos.</div><div class="seta">›</div>
+  <div class="passo" style="background:#00897B"><b>3. Entrega à IA</b>A pergunta vai junto com os trechos encontrados.</div><div class="seta">›</div>
+  <div class="passo" style="background:#2E7D32"><b>4. Resposta</b>A IA escreve em linguagem simples e diz a fonte.</div><div class="seta">›</div>
+  <div class="passo" style="background:#C00000"><b>5. Não achou?</b>Ela diz que não sabe e passa o contato da Secretaria.</div>
+</div>
+</section>
+
+<!-- PÁGINA 3 -->
+<section class="pag">
+<div class="topo"><div><div class="k">Para entender</div><h1>Como o Sylvinho usa isso e de onde vem a IA</h1></div></div>
+<div class="duas">
+  <div class="box"><h3>Como o Sylvinho faz hoje (modo híbrido)</h3>
+  <ul><li><b>1º</b> procura na <b>base conferida</b>: 90 respostas checadas pela equipe em fontes oficiais.</li>
+  <li><b>2º</b> se não achar, procura nos <b>documentos</b> da escola (RAG).</li>
+  <li><b>3º</b> se a IA do Google estiver cheia, <b>troca sozinha</b> para outro modelo.</li>
+  <li><b>4º</b> sem fonte, <b>não inventa</b>: manda falar com a Secretaria.</li></ul></div>
+  <div class="box"><h3>O que é OpenRouter</h3>
+  <p>É um “shopping de IAs”: <b>uma chave só</b> dá acesso a centenas de IAs (Google, OpenAI, Anthropic, DeepSeek e outras).
+  O preço é o mesmo de comprar direto; a OpenRouter cobra 5,5% só quando se coloca crédito.</p>
+  <p>Também tem IAs <b>grátis</b> (até 1.000 pedidos por dia com US$ 10 de crédito comprado uma vez). Servem como <b>reserva</b>, não como principal:
+  mudam sem aviso e algumas guardam as perguntas.</p></div>
+</div>
+<div class="duas" style="margin-top:10px">
+  <div class="box"><h3>IA na nuvem (opções 1, 2, 4, 5 e 6)</h3>
+  <p>A IA roda nos computadores do Google (ou de outra empresa). A escola não precisa de máquina nem de manutenção. Paga só pelo que usar.</p>
+  <ul><li><b>Grátis:</b> tem limite por dia e as perguntas podem ser usadas pelo Google para melhorar os produtos.</li>
+  <li><b>Pago:</b> sem limite prático e as perguntas não são usadas para treinar.</li></ul></div>
+  <div class="box"><h3>IA local (opção 3)</h3>
+  <p>A IA roda num computador da própria escola, com programas abertos e gratuitos (Ollama e modelos como Gemma ou Qwen).</p>
+  <ul><li><b>A favor:</b> nada sai da escola e não há conta mensal.</li>
+  <li><b>Contra:</b> a IA é menor (erra mais), precisa de placa de vídeo para ser rápida, e se faltar luz ou internet o Sylvinho para.</li></ul></div>
+</div>
+<div class="reco" style="border-color:#1F4E79;background:#eef4fb"><b style="color:#1F4E79">Resumo:</b> a parte que mais acerta é a <b>base conferida</b>. A IA só “escreve bonito”
+o que foi encontrado. Por isso uma IA barata e boa, com a base sempre atualizada, vale mais do que a IA mais cara do mercado.</div>
+</section>
+
+<!-- PÁGINA 3 -->
+<section class="pag">
+<div class="topo"><div><div class="k">Comparação</div><h1>As 6 opções lado a lado</h1></div></div>
+<table class="cmp">
+<tr><th style="width:17%"></th><th style="background:#2E7D32">1. Grátis (como é hoje)</th><th style="background:#00897B">2. Grátis + OpenRouter</th><th style="background:#6A1B9A">3. IA no servidor da escola</th><th style="background:#1F4E79">4. Nuvem paga (Render)</th><th style="background:#C55A11">5. Tudo no Google</th><th style="background:#C00000">6. Premium</th></tr>
+<tr><td>Por mês</td><td><b>R$ 0</b></td><td><b>R$ 0</b></td><td><b>R$ 0</b></td><td><b>R$ 97</b></td><td><b>R$ 57</b></td><td><b>R$ 280</b></td></tr>
+<tr><td>Gasto uma vez</td><td class="ok">—</td><td class="meio">R$ 62<br>(crédito)</td><td class="meio">R$ 2.310<br>(só sem placa)</td><td class="ok">—</td><td class="ok">—</td><td class="ok">—</td></tr>
+<tr><td>Perguntas por dia</td><td class="ruim">Limite do Google<br>(já estourou)</td><td class="meio">Até 1.000 grátis<br>+ Gemini grátis</td><td class="meio">Uma por vez</td><td class="ok">Milhares</td><td class="ok">Milhares</td><td class="ok">Milhares</td></tr>
+<tr><td>Tempo de resposta*</td><td class="ruim">Até 1 min se “dormiu”;<br>depois 3 a 8 s</td><td class="ruim">Até 1 min se “dormiu”;<br>depois varia</td><td class="meio">Com placa: 3 a 10 s<br>Sem placa: 30 s ou mais</td><td class="ok">3 a 8 s</td><td class="ok">3 a 8 s<br>(+ poucos s ao acordar)</td><td class="ok">4 a 10 s</td></tr>
+<tr><td>Qualidade da resposta</td><td class="meio">Boa</td><td class="ruim">Varia muito</td><td class="meio">Razoável<br>(IA menor)</td><td class="ok">Boa</td><td class="ok">Boa</td><td class="ok">Ótima</td></tr>
+<tr><td>Funciona sempre?</td><td class="ruim">Não</td><td class="meio">Quase</td><td class="meio">Se a luz e a internet<br>da escola aguentarem</td><td class="ok">Sim</td><td class="ok">Sim</td><td class="ok">Sim</td></tr>
+<tr><td>Perguntas dos alunos</td><td class="ruim">Google pode usar<br>para treinar</td><td class="ruim">Algumas IAs grátis<br>guardam</td><td class="ok">Não saem<br>da escola</td><td class="ok">Não usadas<br>para treinar</td><td class="ok">Não usadas<br>para treinar</td><td class="ok">Não usadas<br>para treinar</td></tr>
+<tr><td>Precisa de cartão?</td><td class="ok">Não</td><td class="meio">Uma vez</td><td class="ok">Não</td><td class="meio">Sim</td><td class="meio">Sim</td><td class="meio">Sim</td></tr>
+<tr><td>Trabalho da equipe</td><td class="ok">Nenhum (é o atual)</td><td class="meio">Pequeno</td><td class="ruim">Grande + TI</td><td class="ok">Pequeno</td><td class="meio">Médio (mudar servidor)</td><td class="ok">Pequeno</td></tr>
+</table>
+<p class="legenda">Verde = bom · Amarelo = atenção · Vermelho = problema. *Tempo de resposta é estimativa da equipe; o tempo de “acordar” (cerca de 1 minuto) é o informado pelo Render.</p>
+
+</section>
+
+<!-- PÁGINA 4 -->
+<section class="pag">
+<div class="topo"><div><div class="k">Detalhe</div><h1>Ferramentas de cada opção e quanto custa cada uma</h1></div></div>
+<div class="tres"><div class="ferr" style="--c:#2E7D32"><div class="fh"><span class="num p">1</span>Grátis<b class="fr">R$ 0/mês</b></div><table style="table-layout:fixed"><col style="width:37%"><col style="width:39%"><col style="width:24%"><tr><td><b>Gemini (nível grátis)</b></td><td>IA que escreve a resposta</td><td class="r">Grátis</td></tr><tr><td><b>Render Free</b></td><td>Servidor da IA</td><td class="r">Grátis</td></tr><tr><td><b>Firebase Spark</b></td><td>Site, login e banco de dados</td><td class="r">Grátis</td></tr></table><p class="nt">Limite diário do Google (já bateu em 24/11). Servidor dorme após 15 min parado e leva cerca de 1 min para acordar.</p></div><div class="ferr" style="--c:#00897B"><div class="fh"><span class="num p">2</span>Grátis + OpenRouter<b class="fr">R$ 0/mês</b></div><table style="table-layout:fixed"><col style="width:37%"><col style="width:39%"><col style="width:24%"><tr><td><b>OpenRouter (modelos “:free”)</b></td><td>Troca de IA quando uma acaba</td><td class="r">R$ 62 uma vez</td></tr><tr><td><b>Gemini (nível grátis)</b></td><td>IA principal</td><td class="r">Grátis</td></tr><tr><td><b>Render Free</b></td><td>Servidor da IA</td><td class="r">Grátis</td></tr><tr><td><b>Firebase Spark</b></td><td>Site, login e banco de dados</td><td class="r">Grátis</td></tr></table><p class="nt">Com US$ 10 de crédito comprado uma vez, sobe de 50 para 1.000 pedidos grátis por dia. IAs grátis mudam sem aviso e podem guardar as perguntas.</p></div><div class="ferr" style="--c:#6A1B9A"><div class="fh"><span class="num p">3</span>IA no servidor da escola<b class="fr">R$ 0/mês</b></div><table style="table-layout:fixed"><col style="width:37%"><col style="width:39%"><col style="width:24%"><tr><td><b>Ollama + modelo aberto (Gemma ou Qwen)</b></td><td>IA rodando na escola</td><td class="r">Licença livre</td></tr><tr><td><b>Servidor da escola</b></td><td>Máquina onde a IA roda</td><td class="r">Já existe</td></tr><tr><td><b>Cloudflare Tunnel</b></td><td>Liga o site ao servidor com segurança</td><td class="r">Grátis</td></tr><tr><td><b>Firebase Spark</b></td><td>Site, login e banco de dados</td><td class="r">Grátis</td></tr></table><p class="nt">Sem placa de vídeo de 12 GB, cada resposta pode passar de 30 segundos. A placa custa cerca de R$ 2.310 (uma vez). Luz e manutenção ficam com a TI.</p></div></div>
+<div class="tres" style="margin-top:9px"><div class="ferr" style="--c:#1F4E79"><div class="fh"><span class="num p">4</span>Nuvem paga<b class="fr">R$ 97/mês</b></div><table style="table-layout:fixed"><col style="width:37%"><col style="width:39%"><col style="width:24%"><tr><td><b>Gemini 3.5 Flash-Lite (pago)</b></td><td>IA que escreve a resposta</td><td class="r">R$ 57,13</td></tr><tr><td><b>Render Starter</b></td><td>Servidor da IA sempre ligado</td><td class="r">R$ 39,99</td></tr><tr><td><b>Firebase Blaze</b></td><td>Site, login, banco e e-mail de avisos</td><td class="r">R$ 0*</td></tr></table><p class="nt">É o mesmo preço do Gemini 2.5 Flash, que o Google desliga em 01/12/2026. O Render Starter não dorme.</p></div><div class="ferr" style="--c:#C55A11"><div class="fh"><span class="num p">5</span>Tudo no Google<b class="fr">R$ 57/mês</b></div><table style="table-layout:fixed"><col style="width:37%"><col style="width:39%"><col style="width:24%"><tr><td><b>Gemini 3.5 Flash-Lite (pago)</b></td><td>IA que escreve a resposta</td><td class="r">R$ 57,13</td></tr><tr><td><b>Google Cloud Run</b></td><td>Servidor da IA (cota grátis mensal)</td><td class="r">R$ 0*</td></tr><tr><td><b>Firebase Blaze</b></td><td>Site, login, banco e e-mail de avisos</td><td class="r">R$ 0*</td></tr></table><p class="nt">Uma conta só (Google). O Cloud Run dá 2 milhões de acessos grátis por mês; acorda em poucos segundos. A equipe precisa mudar o servidor do Render para o Google.</p></div><div class="ferr" style="--c:#C00000"><div class="fh"><span class="num p">6</span>Premium<b class="fr">R$ 280/mês</b></div><table style="table-layout:fixed"><col style="width:37%"><col style="width:39%"><col style="width:24%"><tr><td><b>Gemini 3.8 Flash (pago)</b></td><td>IA mais esperta do Google na linha Flash</td><td class="r">R$ 239,95</td></tr><tr><td><b>Render Starter</b></td><td>Servidor da IA sempre ligado</td><td class="r">R$ 39,99</td></tr><tr><td><b>Firebase Blaze</b></td><td>Site, login, banco e e-mail de avisos</td><td class="r">R$ 0*</td></tr></table><p class="nt">Até 31/12/2026 o Gemini 3.8 Flash custa metade (R$ 119,98/mês). O valor da tabela já é o de 2027.</p></div></div>
+<p class="peq" style="margin-top:6px">*Firebase Blaze e Google Cloud Run cobram só o que passar da cota grátis mensal. Para uma escola, o uso fica dentro da cota, então a conta esperada é R$ 0. Mesmo assim, dá para colocar um <b>alerta de gasto</b> que avisa por e-mail antes de cobrar.</p>
+</section>
+
+<!-- PÁGINA 5 -->
+<section class="pag">
+<div class="topo"><div><div class="k">Quanto custa no tempo</div><h1>Total pago em 12, 24 e 36 meses, e se vale a pena</h1></div></div>
+<svg viewBox="0 0 1000 254" width="100%" role="img" aria-label="Gráfico do custo total de cada opção em 12, 24 e 36 meses"><line x1="20" y1="190" x2="990" y2="190" stroke="#888"/><rect x="40" y="188.0" width="38" height="2.0" rx="3" fill="#9DC3E6"/><rect x="82" y="188.0" width="38" height="2.0" rx="3" fill="#2E75B6"/><rect x="124" y="188.0" width="38" height="2.0" rx="3" fill="#1F3864"/><text x="143" y="181.0" text-anchor="middle" font-size="14" font-weight="700">R$ 0</text><text x="101" y="212" text-anchor="middle" font-size="13" font-weight="600" fill="#2E7D32">1. Grátis</text><rect x="200" y="188.0" width="38" height="2.0" rx="3" fill="#9DC3E6"/><rect x="242" y="188.0" width="38" height="2.0" rx="3" fill="#2E75B6"/><rect x="284" y="188.0" width="38" height="2.0" rx="3" fill="#1F3864"/><text x="303" y="181.0" text-anchor="middle" font-size="14" font-weight="700">R$ 62</text><text x="261" y="212" text-anchor="middle" font-size="13" font-weight="600" fill="#00897B">2. + OpenRouter</text><rect x="360" y="152.2" width="38" height="37.8" rx="3" fill="#9DC3E6"/><rect x="402" y="152.2" width="38" height="37.8" rx="3" fill="#2E75B6"/><rect x="444" y="152.2" width="38" height="37.8" rx="3" fill="#1F3864"/><text x="463" y="145.2" text-anchor="middle" font-size="14" font-weight="700">R$ 2.310</text><text x="421" y="212" text-anchor="middle" font-size="13" font-weight="600" fill="#6A1B9A">3. IA na escola*</text><rect x="520" y="170.9" width="38" height="19.1" rx="3" fill="#9DC3E6"/><rect x="562" y="151.8" width="38" height="38.2" rx="3" fill="#2E75B6"/><rect x="604" y="132.8" width="38" height="57.2" rx="3" fill="#1F3864"/><text x="623" y="125.8" text-anchor="middle" font-size="14" font-weight="700">R$ 3.496</text><text x="581" y="212" text-anchor="middle" font-size="13" font-weight="600" fill="#1F4E79">4. Nuvem (Render)</text><rect x="680" y="178.8" width="38" height="11.2" rx="3" fill="#9DC3E6"/><rect x="722" y="167.6" width="38" height="22.4" rx="3" fill="#2E75B6"/><rect x="764" y="156.3" width="38" height="33.7" rx="3" fill="#1F3864"/><text x="783" y="149.3" text-anchor="middle" font-size="14" font-weight="700">R$ 2.057</text><text x="741" y="212" text-anchor="middle" font-size="13" font-weight="600" fill="#C55A11">5. Tudo no Google</text><rect x="840" y="135.0" width="38" height="55.0" rx="3" fill="#9DC3E6"/><rect x="882" y="80.0" width="38" height="110.0" rx="3" fill="#2E75B6"/><rect x="924" y="25.0" width="38" height="165.0" rx="3" fill="#1F3864"/><text x="943" y="18.0" text-anchor="middle" font-size="14" font-weight="700">R$ 10.078</text><text x="901" y="212" text-anchor="middle" font-size="13" font-weight="600" fill="#C00000">6. Premium</text><rect x="330" y="232" width="14" height="14" rx="2" fill="#9DC3E6"/><text x="350" y="244" font-size="14">12 meses</text><rect x="450" y="232" width="14" height="14" rx="2" fill="#2E75B6"/><text x="470" y="244" font-size="14">24 meses</text><rect x="570" y="232" width="14" height="14" rx="2" fill="#1F3864"/><text x="590" y="244" font-size="14">36 meses</text></svg>
+<p class="peq" style="margin:0 0 4px">*Opção 3: R$ 2.310 só se o servidor da escola não tiver placa de vídeo de 12 GB. Com placa, fica R$ 0.</p>
+<table class="cmp"><tr><th></th><th style="background:#2E7D32">1. Grátis (como é hoje)</th><th style="background:#00897B">2. Grátis + OpenRouter</th><th style="background:#6A1B9A">3. IA no servidor da escola</th><th style="background:#1F4E79">4. Nuvem paga (Render)</th><th style="background:#C55A11">5. Tudo no Google</th><th style="background:#C00000">6. Premium</th></tr><tr><td>12 meses</td><td>R$ 0</td><td>R$ 62</td><td>R$ 2.310</td><td>R$ 1.165</td><td>R$ 686</td><td>R$ 3.359</td></tr><tr><td>24 meses</td><td>R$ 0</td><td>R$ 62</td><td>R$ 2.310</td><td>R$ 2.331</td><td>R$ 1.371</td><td>R$ 6.719</td></tr><tr><td>36 meses</td><td>R$ 0</td><td>R$ 62</td><td>R$ 2.310</td><td>R$ 3.496</td><td>R$ 2.057</td><td>R$ 10.078</td></tr></table>
+<div class="vale">
+  <div class="box" style="border-color:#2E7D32"><div class="v" style="color:#2E7D32">R$ 0</div><b>Opções 1, 2 e 3</b>
+  <p>Bom para <b>apresentar</b> e testar. No dia a dia, o aluno pode encontrar o Sylvinho “dormindo” ou sem cota. Não dá para prometer atendimento todo dia.</p></div>
+  <div class="box" style="border-color:#C55A11"><div class="v" style="color:#C55A11">R$ 57 a R$ 97</div><b>Opções 4 e 5</b>
+  <p><b>Vale muito a pena.</b> Por menos de R$ 5 por dia letivo, o Sylvinho responde <b>sempre</b>, <b>rápido</b> e <b>sem limite</b>, e as perguntas
+  dos alunos deixam de ser usadas para treinar a IA.</p></div>
+  <div class="box" style="border-color:#C00000"><div class="v" style="color:#C00000">R$ 280</div><b>Opção 6</b>
+  <p>Vale se a escola quiser <b>a melhor resposta</b> em perguntas difíceis, como regras do Regimento e casos com várias condições. É mais cara e um pouco mais lenta.</p></div>
+</div>
+
+</section>
+
+<!-- RAG -->
+<section class="pag">
+<div class="topo"><div><div class="k">Qualidade</div><h1>O melhor RAG possível: o que já temos e o que dá para melhorar</h1></div></div>
+<p class="lead">Estas melhorias deixam as respostas mais certas e mais rápidas. A maioria é trabalho da equipe, sem custo extra.</p>
+<table class="escada">
+<tr><th style="width:24%">Melhoria</th><th>O que faz, em palavras simples</th><th style="width:14%">Situação</th><th style="width:15%">Custo extra</th></tr>
+<tr><td><b>Base conferida</b></td><td>Respostas checadas em fontes oficiais saem primeiro. É o que mais evita erro.</td><td><span class="tag tem">Já temos (90)</span></td><td>R$ 0</td></tr>
+<tr><td><b>Busca por significado</b></td><td>Entende “trancar curso” e “cancelar matrícula” como parecidas.</td><td><span class="tag tem">Já temos</span></td><td>Centavos</td></tr>
+<tr><td><b>Troca automática de IA</b></td><td>Se uma IA cair ou lotar, passa para outra sozinho.</td><td><span class="tag tem">Já temos</span></td><td>R$ 0</td></tr>
+<tr><td><b>Dizer “não sei”</b></td><td>Sem fonte, não inventa e manda para a Secretaria.</td><td><span class="tag tem">Já temos</span></td><td>R$ 0</td></tr>
+<tr><td><b>Memória de perguntas repetidas</b></td><td>“Qual o horário da secretaria?” responde na hora, sem gastar IA de novo.</td><td><span class="tag falta">Dá para fazer</span></td><td>R$ 0 (economiza)</td></tr>
+<tr><td><b>Busca dupla (palavra + significado)</b></td><td>Acha o trecho certo mesmo com erro de digitação ou nome exato de documento.</td><td><span class="tag falta">Dá para fazer</span></td><td>R$ 0</td></tr>
+<tr><td><b>Segunda conferência dos trechos</b></td><td>Antes de responder, a IA reordena os trechos e fica só com os melhores.</td><td><span class="tag falta">Dá para fazer</span></td><td>+ R$ 10 a R$ 25/mês</td></tr>
+<tr><td><b>Prova automática</b></td><td>Uma lista fixa de perguntas é testada a cada mudança, para nada piorar sem ninguém ver.</td><td><span class="tag falta">Dá para fazer</span></td><td>Centavos</td></tr>
+<tr><td><b>Painel da Secretaria</b></td><td>A própria Secretaria atualiza datas e avisos, sem precisar de programador.</td><td><span class="tag falta">Dá para fazer</span></td><td>R$ 0</td></tr>
+</table>
+<p class="peq">Essas melhorias funcionam em qualquer opção paga (4, 5 ou 6). O que mais muda a qualidade é a base conferida estar sempre atualizada, e não a IA mais cara.</p>
+</section>
+
+<!-- PÁGINA 6 -->
+<section class="pag">
+<div class="topo"><div><div class="k">Perguntas que a banca pode fazer</div><h1>Dúvidas comuns, respondidas</h1></div></div>
+<div class="duas">
+<div>
+  <div class="box"><p class="q">“O Firebase não tinha um problema de ter que pagar?”</p>
+  <p>Tinha. O plano grátis (<b>Spark</b>) não deixa usar as <b>Cloud Functions</b>, que mandam o e-mail dos avisos e poderiam rodar a IA.
+  Para isso é preciso o plano <b>Blaze</b>, que pede um <b>cartão cadastrado</b>. Foi por isso que a IA foi para o Render.</p>
+  <p>O Blaze tem as <b>mesmas cotas grátis</b> do Spark e ainda 2 milhões de execuções de funções por mês. Para a escola, a conta esperada continua <b>R$ 0</b>.
+  O que muda é ter um cartão (da escola ou da APM) e um alerta de gasto.</p></div>
+  <div class="box" style="margin-top:9px"><p class="q">“O Render é o melhor lugar para a IA?”</p>
+  <p>É o mais <b>simples</b> e já funciona. Mas não é o único: o <b>Google Cloud Run</b> tem cota grátis que cobre uma escola, acorda em poucos segundos
+  e fica na mesma conta do Gemini e do Firebase. Por isso a opção 5 sai mais barata. O <b>Render Starter</b> (US$ 7) continua bom se não quisermos mudar nada.</p></div>
+</div>
+<div>
+  <div class="box"><p class="q">“Por que Firebase e não Supabase?”</p>
+  <p>O Supabase grátis <b>pausa</b> depois de 1 semana sem uso (férias escolares) e o pago custa US$ 25 por mês. O Firebase não pausa e o Sylvinho já usa.</p></div>
+  </div></div>
+</section>
+
+<!-- DÚVIDAS 2 -->
+<section class="pag">
+<div class="topo"><div><div class="k">Perguntas que a banca pode fazer</div><h1>Outras IAs, próximos passos e de onde vêm os valores</h1></div></div>
+<div class="duas"><div>
+<div class="box"><p class="q">“E se usar outras IAs, como GPT ou Claude?”</p>
+  <p>Dá, pela OpenRouter, que reúne todas. Preço por mês para 4.000 perguntas:</p>
+  <table><tr><th>IA</th><th>Por mês</th><th>Observação</th></tr>
+  <tr><td>Gemini 2.5 Flash-Lite</td><td class="r">R$ 15</td><td>Barata, mas de geração antiga</td></tr>
+  <tr><td>Claude Haiku 5.5</td><td class="r">R$ 16</td><td>Preço da OpenRouter</td></tr>
+  <tr><td>GPT-5 mini</td><td class="r">R$ 47</td><td>Preço da OpenRouter</td></tr>
+  <tr><td>Gemini 3.5 Flash-Lite</td><td class="r">R$ 57</td><td>Nossa escolha</td></tr>
+  <tr><td>Gemini 3.8 Flash</td><td class="r">R$ 240</td><td>Premium (preço 2027)</td></tr>
+  <tr><td>Gemini 3.1 Pro</td><td class="r">R$ 338</td><td>Ainda em teste; mais lento</td></tr></table>
+  <p class="peq">Hoje o código só aceita Gemini na OpenRouter. Trocar de família de IA pede ajuste e teste.</p></div>
+</div><div>
+<div class="box" style="margin-top:9px"><p class="q">Próximos passos</p>
+<p><b>1.</b> A direção escolhe a opção. <b>2.</b> A escola (ou APM) define o cartão e um alerta de gasto. <b>3.</b> Um mês de piloto com a Secretaria, contando as perguntas por dia. <b>4.</b> Com o número real, confirmamos o valor.</p></div>
+<div class="box" style="margin-top:9px"><p class="q">Sobre os valores</p><p class="peq">Dólar a R$ 5,52 (27/11/2026; o dólar oscila, em 18/11 chegou a R$ 5,87) + IOF de 3,5% do cartão internacional.
+4.000 perguntas por mês, cerca de 5.000 tokens de entrada e 400 de saída por pergunta. Gemini 3.5 Flash-Lite US$ 0,30 / US$ 2,50 e Gemini 3.8 Flash US$ 1,50 / US$ 7,50
+(a partir de 01/01/2027) por milhão de tokens. Render Starter US$ 7/mês. OpenRouter: taxa de 5,5% (mínimo US$ 0,80) na compra de crédito.
+Fontes: páginas oficiais de preços do Google AI Studio, Firebase, Google Cloud Run, Render e OpenRouter, consultadas em 28/11/2026. Confirmar antes de contratar.</p></div>
+</div></div>
+</section>
+</body></html>
