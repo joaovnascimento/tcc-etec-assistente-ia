@@ -1,12 +1,38 @@
+<div align="center">
+
+<img src="public/Logado/Home/Logo s_fundo.png" alt="Logo do Sylvinho" width="110">
+
 # Projeto Sylvinho
 
-Assistente virtual com inteligência artificial para a **Secretaria Acadêmica da ETEC Sylvio de Mattos Carvalho** (Matão/SP). É o Trabalho de Conclusão de Curso de cinco alunos do Ensino Médio com Técnico em Informática para Internet.
+**Assistente virtual com IA para a Secretaria Acadêmica da ETEC Sylvio de Mattos Carvalho (Matão/SP)**
 
-- **Site:** https://sylvinho.web.app (Firebase Hosting)
-- **Servidor da IA:** https://sylvinho-backend-poc.onrender.com (Render)
-- **Banco e contas:** Firebase (Authentication e Cloud Firestore), projeto `tcc-ia-d8891`
+Trabalho de Conclusão de Curso · Ensino Médio com Técnico em Informática para Internet · 2026
+
+[![Site no ar](https://img.shields.io/badge/site-sylvinho.web.app-c00000?style=for-the-badge&logo=firebase&logoColor=white)](https://sylvinho.web.app)
+[![Servidor da IA](https://img.shields.io/badge/servidor%20da%20IA-Render-46e3b7?style=for-the-badge&logo=render&logoColor=white)](https://sylvinho-backend-poc.onrender.com/health)
+
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=flat-square&logo=firebase&logoColor=black)
+![Google Gemini](https://img.shields.io/badge/Google%20Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white)
+![Testes](https://img.shields.io/badge/testes-~1.340-2ea44f?style=flat-square)
+
+</div>
+
+<p align="center">
+  <img src="docs/imagens/readme-landing.png" alt="Página inicial do Sylvinho no computador" width="68%">
+  &nbsp;
+  <img src="docs/imagens/readme-chat-celular.png" alt="Chat do Sylvinho no celular respondendo sobre documentos para matrícula" width="26%">
+</p>
 
 O Sylvinho responde dúvidas sobre matrícula, rematrícula, Vestibulinho, cursos, frequência, avaliação, documentos, regras e serviços da escola. As respostas vêm de **fatos aprovados**, conferidos em fontes oficiais. A IA (Google Gemini) ajuda a escrever a resposta, mas não inventa dados. Quando falta confirmação, o Sylvinho indica a Secretaria.
+
+| | |
+| --- | --- |
+| 🌐 **Site** | https://sylvinho.web.app (Firebase Hosting) |
+| 🤖 **Servidor da IA** | https://sylvinho-backend-poc.onrender.com (Render) |
+| 🗄️ **Banco e contas** | Firebase (Authentication e Cloud Firestore), projeto `tcc-ia-d8891` |
 
 ## Documentação
 
@@ -87,4 +113,4 @@ Antes de publicar, rode `npm test` e `npm run segredos`. Se a base curada mudou,
 
 ## Equipe
 
-Os nomes e contatos da equipe estão na página **Sobre** do site.
+Os nomes e contatos da equipe estão na página [**Sobre**](https://sylvinho.web.app/Sobre/sobre.html) do site.
